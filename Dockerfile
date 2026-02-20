@@ -21,10 +21,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the rest of the application code into the container at /app
 COPY . .
 
-# Fix Windows paths in data.yaml for Linux/Docker environment
-RUN sed -i 's|C:\\_UHK\\Uhk.Fim.RelayML\\dataset|/app/dataset|g' /app/dataset/train/merged_yolo/data.yaml && \
-    sed -i 's|\\|/|g' /app/dataset/train/merged_yolo/data.yaml
-
 # Set environment variables
 ENV PYTHONPATH=/app/src:/app
 
