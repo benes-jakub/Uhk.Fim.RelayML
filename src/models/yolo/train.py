@@ -1,15 +1,34 @@
+import torch
 from ultralytics import YOLO
 from paths import PATH_YOLO_DATA_CONFIG
-import os
 
-def yolo_train_and_save_model(baseModelPath, customModelPath):    
-    # Load of pretrained model YOLOv11
-    # model = YOLO(PATH_YOLO_MODEL_V11_S)
-    model = YOLO(baseModelPath)
 
-    # Train on custom dataset
-    model.train(data=PATH_YOLO_DATA_CONFIG, epochs=10, imgsz=640, batch=1, device='cuda', workers=0)
+def yolo_train_and_save_model(base_model_path, custom_model_path, epochs=10,
+                              imgsz=640, batch=1, device=None, workers=0):
+    """Train a YOLO model on custom dataset and save weights.
 
-    # Save model
-    # model.save(PATH_YOLO_MODEL_CUSTOM_S)
-    model.save(customModelPath)
+    Args:
+        base_model_path: Path to the pre-trained YOLO model.
+        custom_model_path: Path where the fine-tuned model will be saved.
+        epochs: Number of training epochs.
+        imgsz: Input image size (square).
+        batch: Batch size.
+        device: Device to train on ('cuda', 'cpu', or None for auto-detect).
+        workers: Number of data-loader workers.
+    """
+    if device is None:
+        device = 'cuda' if torch.cuda.is_available() else 'cpu'
+
+    model = YOLO(base_model_path)
+
+    model.train(
+        data=PATH_YOLO_DATA_CONFIG,
+        epochs=epochs,
+        imgsz=imgsz,
+        batch=batch,
+        device=device,
+        workers=workers,
+    )
+
+    model.save(custom_model_path)
+    print(f"Model saved to {custom_model_path}")

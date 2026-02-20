@@ -1,0 +1,13 @@
+torch
+torchvision
+ultralytics
+opencv-python
+numpy
+easyocr
+keras-ocr
+pytesseract
+imgaug
+colorama
+matplotlib
+scipy
+Pillow
